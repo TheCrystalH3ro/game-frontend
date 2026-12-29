@@ -1,0 +1,28 @@
+.not-found-shell {
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 32px;
+  text-align: center;
+  background: #241f1a;
+  border: 1px solid #4a3f30;
+  border-radius: 12px;
+  color: #e8ddc9;
+  font-family: 'Georgia', serif;
+
+  h1 {
+    font-size: 48px;
+    color: #d9a441;
+    margin: 0;
+  }
+
+  p {
+    color: #a89a80;
+    margin: 8px 0 20px;
+  }
+
+  a {
+    color: #d9a441;
+    text-decoration: none;
+    &:hover { text-decoration: underline; }
+  }
+}

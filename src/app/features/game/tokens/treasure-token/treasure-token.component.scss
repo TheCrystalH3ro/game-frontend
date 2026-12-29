@@ -1,0 +1,6 @@
+@use '../../../../../styles/token.scss' as tokens;
+
+.treasure {
+  @include tokens.centered-token;
+  font-size: 24px;
+}

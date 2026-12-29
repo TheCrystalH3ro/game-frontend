@@ -1,0 +1,25 @@
+<div class="game-shell">
+  <app-dungeon-grid />
+  <app-game-hud />
+  <app-attack-panel [visible]="isCombatVisible()" [monsterStrength]="monsterStrength()" [monsterType]="monsterType()" (attack)="onCombatAttack()" />
+  <app-tile-actions />
+  <app-dice-overlay [phase]="combatPhase()" [rolls]="rolls()" [result]="combatResult()" />
+  <app-turn-announcement />
+
+  @if (status() === 'live' && connection() === 'retrying') {
+    <div class="banner">{{ 'game.connection.reconnecting' | transloco }}</div>
+  }
+
+  @if (status() !== 'live')
+  {
+    <div class="overlay">
+      @if (status() === 'error')
+      {
+        <p>{{ 'game.connection.failed' | transloco}}</p>
+        <button (click)="retry()">{{ 'game.connection.retry' | transloco}}</button>
+      } @else {
+        <p>{{ 'game.connection.connecting' | transloco }}</p>
+      }
+    </div>
+  }
+</div>

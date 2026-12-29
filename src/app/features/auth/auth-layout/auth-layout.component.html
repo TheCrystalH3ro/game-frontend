@@ -1,0 +1,17 @@
+<div class="auth-card">
+  <h1>Karak</h1>
+
+  @if (activePage(); as page)
+  {
+    <p class="subtitle">{{ page.subtitleKey | transloco }}</p>
+  }
+
+  <router-outlet (activate)="onActivate($event)" (deactivate)="onDeactivate()"></router-outlet>
+
+  @if (activePage(); as page)
+  {
+    <p class="switch">
+      {{ page.switchTextKey | transloco}} <a [routerLink]="page.switchLinkPath">{{ page.switchLinkTextKey | transloco}}</a>
+    </p>
+  }
+</div>

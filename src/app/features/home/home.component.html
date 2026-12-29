@@ -1,0 +1,11 @@
+<div class="home-shell">
+  <h1>Karak</h1>
+  <p>{{ 'home.intro' | transloco }}</p>
+
+  <div class="enter-game">
+    <input #sid type="number" min="1" [placeholder]="'home.enterGame.placeholder' | transloco" (keyup.enter)="enterGame(sid.value)" />
+    <button type="button" (click)="enterGame(sid.value)">{{ 'home.enterGame.submit' | transloco }}</button>
+  </div>
+
+  <button (click)="onLogout()">{{ 'home.logout' | transloco }}</button>
+</div>

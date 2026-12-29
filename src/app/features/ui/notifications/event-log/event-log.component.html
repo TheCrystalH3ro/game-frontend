@@ -1,0 +1,12 @@
+<ul class="log">
+  @for (e of entries(); track e.id)
+  {
+    <li class="entry">
+      {{ e.key | transloco: e.params }}
+      @if (e.item)
+      {
+        <app-item-label [item]="e.item" />
+      }
+    </li>
+  }
+</ul>

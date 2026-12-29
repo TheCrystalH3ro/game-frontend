@@ -1,0 +1,21 @@
+<div class="tile" [class]="tile.type">
+  @for (dir of allDirections; track dir)
+  {
+    <div class="wall" [class]="dir.toLowerCase()" [class.open]="tile.exits.includes(dir)" ></div>
+  }
+
+  @if (token && token.type === 'monster')
+  {
+    <app-monster-token [strength]="token.strength" [monsterType]="token.monsterType" />
+  }
+
+  @if (token && token.type === 'treasure')
+  {
+    <app-treasure-token />
+  }
+
+  @if (token && token.type === 'item')
+  {
+    <app-item-token [item]="token.item" />
+  }
+</div>

@@ -1,0 +1,35 @@
+:host { display: inline-block; flex-shrink: 0; }
+
+.avatar {
+  --size: 40px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  box-sizing: border-box;
+  overflow: hidden;
+  border-radius: 50%;
+  border: 2px solid var(--player-color, #4477cc);
+  background: radial-gradient(circle at 50% 30%, #3a3226, #171310);
+}
+
+.head {
+  position: absolute;
+  top: 18%;
+  left: 50%;
+  width: calc(var(--size) * 0.34);
+  height: calc(var(--size) * 0.34);
+  border-radius: 50%;
+  background: #f2d9b0;
+  transform: translateX(-50%);
+}
+
+.body {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(var(--size) * 0.58);
+  height: calc(var(--size) * 0.4);
+  border-radius: 40% 40% 0 0;
+  background: var(--player-color, #4477cc);
+  transform: translateX(-50%);
+}

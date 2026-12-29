@@ -1,0 +1,21 @@
+<div class="turn-info" [class.mine]="isMine()">
+  <div class="title">
+    @if (awaitingAttack())
+    {
+      <span><app-icon name="swords" /> {{ 'game.hud.fight' | transloco }}</span>
+    } @else {
+      <span>{{ activeName() }}</span>
+    }
+
+    <span class="turn-number">{{ 'game.hud.turn' | transloco: { number: turnNumber() } }}</span>
+  </div>
+
+  <div class="moves" [attr.aria-label]="'game.hud.movesAria' | transloco: { count: movesRemaining() }">
+    @for (i of moveSlots(); track i)
+    {
+      <span class="step" [class.spent]="i >= movesRemaining()"></span>
+    }
+
+    <span class="moves-label">{{ 'game.hud.moves' | transloco: { count: movesRemaining() } }}</span>
+  </div>
+</div>

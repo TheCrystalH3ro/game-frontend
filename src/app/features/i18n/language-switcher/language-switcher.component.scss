@@ -1,0 +1,29 @@
+:host {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 200;
+}
+
+.lang-switcher {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid #4a3f30;
+  border-radius: 999px;
+  background: rgba(36, 31, 26, 0.92);
+}
+
+button {
+  min-width: 36px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: #a89a80;
+  font: bold 12px sans-serif;
+  cursor: pointer;
+
+  &:hover { color: #e8ddc9; }
+  &.active { background: #d9a441; color: #1a1510; }
+}

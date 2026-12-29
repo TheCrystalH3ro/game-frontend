@@ -1,0 +1,4 @@
+@for (a of items(); track a.id)
+{
+  <div class="announcement" [class.mine]="a.mine">{{ a.key | transloco: a.params }}</div>
+}

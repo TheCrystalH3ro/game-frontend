@@ -1,0 +1,25 @@
+.log {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-width: 260px;
+}
+
+.entry {
+  padding: 4px 10px;
+  border-left: 2px solid #4a3f30;
+  border-radius: 4px;
+  background: rgba(13, 13, 13, 0.6);
+  color: #e8ddc9;
+  font: 12px 'Georgia', serif;
+  animation: entry-in 0.2s ease-out;
+
+  &:nth-last-child(n + 4) { opacity: 0.55; }
+}
+
+@keyframes entry-in {
+  from { opacity: 0; transform: translateX(8px); }
+}

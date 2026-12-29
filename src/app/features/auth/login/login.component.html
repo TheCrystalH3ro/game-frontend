@@ -1,0 +1,23 @@
+<form [formGroup]="loginForm" (ngSubmit)="processLogin()">
+  <label>
+    {{ 'auth.fields.username' | transloco }}
+    <input type="text" formControlName="username" autocomplete="username" />
+    @if (loginForm.get('username')?.invalid && loginForm.get('username')?.touched) {
+      <span class="error">{{ 'auth.validation.username' | transloco }}</span>
+    }
+  </label>
+
+  <label>
+    {{ 'auth.fields.password' | transloco }}
+    <input type="password" formControlName="password" autocomplete="current-password" />
+    @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+      <span class="error">{{ 'auth.validation.password' | transloco }}</span>
+    }
+  </label>
+
+  @if (errorKey(); as key) {
+    <p class="error">{{ key | transloco}}</p>
+  }
+
+  <button type="submit" [disabled]="loginForm.invalid || isSubmitting()">{{ 'auth.login.submit' | transloco }}</button>
+</form>

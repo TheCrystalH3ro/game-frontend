@@ -1,0 +1,83 @@
+:host { display: block; }
+
+.card {
+  appearance: none;
+  pointer-events: auto;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-width: 190px;
+  padding: 8px 12px 8px 8px;
+  background: rgba(36, 31, 26, 0.92);
+  border: 1px solid #4a3f30;
+  border-radius: 10px;
+  color: #e8ddc9;
+  font: inherit;
+  font-family: 'Georgia', serif;
+  text-align: left;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+  pointer-events: auto;
+
+  &:hover { border-color: #6b5b43; }
+  &:focus-visible { outline: 2px solid #d9a441; outline-offset: 2px; }
+  &.open { border-color: #a89a80; }
+
+  &.active {
+    border-color: var(--player-color, #d9a441);
+    box-shadow: 0 0 0 2px var(--player-color, #d9a441),
+                0 0 14px color-mix(in srgb, var(--player-color, #d9a441) 60%, transparent);
+    transform: translateX(6px);
+  }
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.treasure { color: #d9a441; font-size: 13px; }
+.crown { margin-right: 4px; font-size: 13px; }
+
+.name {
+  overflow: hidden;
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.you { color: #a89a80; font-size: 12px; }
+
+.hearts { display: flex; gap: 2px; }
+
+.heart {
+  color: #d9453f;
+  font-size: 15px;
+  line-height: 1;
+  transition: color 0.2s;
+
+  &.empty { color: #4a3f30; }
+}
+
+.turn-marker {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--player-color, #d9a441);
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse { 50% { opacity: 0.4; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .turn-marker { animation: none; }
+  .card { transition: none; }
+}

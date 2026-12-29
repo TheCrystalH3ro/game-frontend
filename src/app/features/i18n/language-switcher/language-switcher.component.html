@@ -1,0 +1,8 @@
+<div class="lang-switcher" role="group" [attr.aria-label]="'lang.label' | transloco">
+  @for (lang of languages.supported; track lang)
+  {
+    <button type="button" [class.active]="lang === languages.active()" [title]="('lang.' + lang) | transloco" (click)="languages.set(lang)">
+      {{ shortNames[lang] }}
+    </button>
+  }
+</div>

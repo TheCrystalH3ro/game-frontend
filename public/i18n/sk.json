@@ -1,0 +1,109 @@
+{
+  "lang": { "label": "Jazyk", "sk": "Slovenčina", "en": "English", "zh": "中文" },
+  "auth": {
+    "fields": { "username": "Používateľské meno", "password": "Heslo" },
+    "validation": { "username": "Zadaj platné meno", "password": "Zadaj platné heslo" },
+    "login": {
+      "title": "Prihlásenie",
+      "submit": "Prihlásiť sa",
+      "switchText": "Nemáš účet?",
+      "switchLink": "Zaregistruj sa"
+    },
+    "register": {
+      "title": "Registrácia",
+      "submit": "Zaregistrovať sa",
+      "switchText": "Už máš účet?",
+      "switchLink": "Prihlás sa",
+      "success": "Registrácia prebehla úspešne"
+    }
+  },
+  "error": {
+    "invalid_credentials": "Nesprávne meno alebo heslo",
+    "username_taken": "Toto meno je už obsadené",
+    "validation_failed": "Skontroluj vyplnené údaje",
+    "network_error": "Server je nedostupný",
+    "token_expired": "Prihlásenie vypršalo",
+    "unauthorized": "Nemáš oprávnenie",
+    "forbidden": "Táto akcia nie je povolená",
+    "not_in_session": "Nie si súčasťou tejto hry",
+    "bad_request": "Neplatná požiadavka",
+    "not_found": "Nenájdené",
+    "method_not_allowed": "Neplatná požiadavka",
+    "internal_error": "Chyba servera",
+    "unknown_error": "Niečo sa pokazilo"
+  },
+  "home": {
+    "intro": "Si prihlásený. Herná časť ešte len príde.",
+    "enterGame": { "placeholder": "ID hry", "submit": "Vstúpiť do hry" },
+    "logout": "Odhlásiť sa"
+  },
+  "notFound": { "message": "Táto cesta v dungeone neexistuje.", "back": "Späť domov" },
+  "game": {
+    "connection": {
+      "connecting": "Pripájam sa k hre…",
+      "failed": "Pripojenie k hre zlyhalo.",
+      "retry": "Skúsiť znova",
+      "reconnecting": "Spojenie s hrou sa obnovuje…"
+    },
+    "grid": { "recenter": "Vycentrovať na mojho hráča" },
+    "attack": { "strength": "Sila {{strength}}", "button": "Zaútočiť" },
+    "monster": { "generic": "Netvor", "skeleton": "Kostlivec", "rat": "Potkan", "spider": "Pavúk", "dragon": "Drak" },
+    "combat": {
+      "victory": "Víťazstvo!",
+      "draw": "Remíza, cúvaš",
+      "defeat": "Prehra, strácaš život"
+    },
+    "hud": {
+      "you": "(ty)",
+      "leader": "Vedie v pokladoch",
+      "treasure": "Poklady",
+      "onTurn": "Na ťahu",
+      "health": "Životy: {{health}}",
+      "turn": "Ťah {{number}}",
+      "fight": "Súboj",
+      "moves": "Kroky: {{count}}",
+      "movesAria": "Zostávajúce kroky: {{count}}",
+      "inventory": "Inventár"
+    },
+    "announce": { "yourTurn": "Si na ťahu!", "playerTurn": "Hráč {{name}} je na ťahu" },
+    "loot": {
+      "dialog": "Voľba koristi",
+      "newItem": "Nový predmet",
+      "full": "Inventár je plný. Vyber, čo zahodiť, alebo nový predmet nechaj ležať.",
+      "discard": "Zahodiť",
+      "leave": "Nechať ležať",
+      "cancel": "Zrušiť"
+    },
+    "tile": { "pickup": "Zdvihnúť:", "openChest": "Otvoriť truhlu" },
+    "item": {
+      "weapon": "Zbraň +{{bonus}}",
+      "scroll-damage": "Zvitok poškodenia",
+      "scroll-health": "Zvitok života",
+      "key": "Kľúč",
+      "treasure": "Poklad {{value}}"
+    },
+    "log": {
+      "newRoom": "{{who}} objavuje novú miestnosť",
+      "victory": "{{who}} — víťazstvo nad monštrom",
+      "draw": "{{who}} — súboj skončil remízou",
+      "defeat": "{{who}} — prehra v súboji (−1 život)",
+      "loot": "{{who}} — korisť:",
+      "turn": "Ťah {{number}}: {{who}}"
+    },
+    "rejection": {
+      "not_your_turn": "Nie si na ťahu",
+      "awaiting_attack": "Najprv musíš zaútočiť",
+      "not_awaiting_attack": "Teraz nie je čo útočiť",
+      "awaiting_loot_choice": "Najprv sa rozhodni o koristi",
+      "not_awaiting_loot_choice": "Teraz nie je o čom rozhodovať",
+      "game_finished": "Hra skončila",
+      "movement_blocked": "Tadiaľ sa ísť nedá",
+      "inventory_full": "Inventár je plný, vyber, čo zahodiť",
+      "invalid_discard": "Tento predmet sa nedá zahodiť",
+      "nothing_to_pick_up": "Tu nie je čo zdvihnúť",
+      "no_chest": "Tu nie je truhla",
+      "no_key": "Na otvorenie truhly potrebuješ kľúč",
+      "timeout": "Server neodpovedal, skús to znova"
+    }
+  }
+}

@@ -1,0 +1,36 @@
+<div class="viewport" appPanZoom #panZoom="panZoom" [contentRect]="contentRect" [focusPoint]="localPlayerPixelOffset">
+  <div class="world" [class.panning]="panZoom.isPanning() || panZoom.isZooming()" [style.transform]="'scale('+ panZoom.zoom() +') translate(' + panZoom.pan().x + 'px, ' + panZoom.pan().y + 'px)'">
+    <div class="grid">
+      @for (t of tiles(); track t.position.x + ',' + t.position.y)
+      {
+        <app-tile class="cell tile-cell"
+          [tile]="t.tile" [token]="t.token"
+          [style.transform]="'translate('+ toPixelOffset(t.position).x +'px, '+ toPixelOffset(t.position).y +'px)'"
+        />
+      }
+      @for (move of availableMoves(); track move.target)
+      {
+        <app-move-target data-no-pan class="cell move-target-cell"
+          [isUnexplored]="!move.targetTileExists"
+          (onClick)="onMoveTargetClick(move)"
+          [style.transform]="'translate('+ toPixelOffset(move.target).x +'px, '+ toPixelOffset(move.target).y +'px)'"
+        />
+      }
+      @for (p of players(); track p.userId)
+      {
+        <app-character class="cell character-cell"
+          [style.--player-color]="colors.of(p.userId)"
+          [isActivePlayer]="p.userId === activePlayerId()"
+          [style.transform]="'translate('+ toPixelOffset(p.position).x +'px, '+ toPixelOffset(p.position).y +'px)'"
+        />
+      }
+      @if (placeholder(); as p)
+      {
+        <app-pending-tile class="cell pending-tile-cell"
+          [style.transform]="'translate('+ toPixelOffset(p).x + 'px, ' + toPixelOffset(p).y +'px)'"
+        />
+      }
+    </div>
+  </div>
+</div>
+<button type="button" class="recenter" [title]="'game.grid.recenter' | transloco" (click)="centerOnLocalPlayer()"><app-icon name="target" /></button>

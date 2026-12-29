@@ -1,0 +1,40 @@
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: 95;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 18vh;
+  pointer-events: none;
+}
+
+.announcement {
+  padding: 14px 32px;
+  border: 1px solid #4a3f30;
+  border-radius: 10px;
+  background: rgba(13, 13, 13, 0.82);
+  color: #e8ddc9;
+  font-family: 'Georgia', serif;
+  font-size: 26px;
+  letter-spacing: 0.5px;
+  animation: announce 2.2s ease-in-out forwards;
+
+  &.mine { border-color: #d9a441; color: #d9a441; }
+}
+
+@keyframes announce {
+  0%   { opacity: 0; transform: translateY(-12px) scale(0.96); }
+  12%  { opacity: 1; transform: none; }
+  80%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+@keyframes announce-fade {
+  0%, 100% { opacity: 0; }
+  12%, 80% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .announcement { animation-name: announce-fade; }
+}

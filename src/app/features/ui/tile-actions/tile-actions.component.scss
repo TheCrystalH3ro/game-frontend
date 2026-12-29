@@ -1,0 +1,27 @@
+:host {
+  position: absolute;
+  left: 50%;
+  bottom: 24px;
+  z-index: 85;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.tile-actions {
+  display: flex;
+  gap: 10px;
+  pointer-events: auto;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #d9a441;
+  color: #1a1510;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+
+  &:hover { background: #e8b455; }
+}

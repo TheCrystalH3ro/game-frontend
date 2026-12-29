@@ -1,0 +1,54 @@
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: #c9bda3;
+}
+
+input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #4a3f30;
+  background: #171310;
+  color: #e8ddc9;
+  font-size: 14px;
+
+  &:focus {
+    outline: none;
+    border-color: #d9a441;
+  }
+}
+
+button {
+  margin-top: 8px;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  background: #d9a441;
+  color: #1a1510;
+  font-weight: bold;
+  cursor: pointer;
+
+  &:disabled {
+    background: #5a5140;
+    color: #8a8270;
+    cursor: not-allowed;
+  }
+
+  &:hover:not(:disabled) {
+    background: #e8b455;
+  }
+}
+
+.error {
+  color: #e05555;
+  font-size: 13px;
+  margin: 0;
+}

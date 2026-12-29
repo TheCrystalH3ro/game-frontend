@@ -1,0 +1,23 @@
+:host {
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  z-index: 96;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  padding: 10px 20px;
+  border: 1px solid #8a1f1f;
+  border-radius: 8px;
+  background: rgba(36, 31, 26, 0.95);
+  color: #e8ddc9;
+  font-family: 'Georgia', serif;
+  font-size: 14px;
+  animation: toast-in 0.15s ease-out;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}

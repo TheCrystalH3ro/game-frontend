@@ -1,0 +1,68 @@
+.tile {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  --wall-thickness: 6px;
+
+  &.room {
+    background: #3a3226;
+  }
+
+  &.tunnel {
+    background: #3a3226;
+    --wall-thickness: 20px;
+  }
+}
+
+.wall {
+  position: absolute;
+  background: #1a1510;
+
+  &.north, &.south {
+    left: 0;
+    right: 0;
+    height: var(--wall-thickness);
+  }
+  &.north { top: 0; }
+  &.south { bottom: 0; }
+
+  &.east, &.west {
+    top: 0;
+    bottom: 0;
+    width: var(--wall-thickness);
+  }
+  &.east { right: 0; }
+  &.west { left: 0; }
+
+  &.north.open,
+  &.south.open {
+    background: linear-gradient(
+      to right,
+      #1a1510 0 28%,
+      transparent 28% 72%,
+      #1a1510 72% 100%
+    );
+  }
+
+  &.east.open,
+  &.west.open {
+    background: linear-gradient(
+      to bottom,
+      #1a1510 0 28%,
+      transparent 28% 72%,
+      #1a1510 72% 100%
+    );
+  }
+}
+
+.tile.revealed {
+  animation: reveal 0.5s ease-out;
+}
+
+@keyframes reveal {
+  from { opacity: 0.3; filter: brightness(2.2); transform: scale(0.94); }
+  to   { opacity: 1;   filter: none;            transform: none; }
+}

@@ -1,0 +1,27 @@
+<div class="inventory" [attr.aria-label]="'game.hud.inventory' | transloco">
+  @for(group of groups(); track group.key)
+  {
+    <div class="group" [attr.data-group]="group.key">
+      @for (slot of group.slots; track $index)
+      {
+        <div class="slot" [class.filled]="slot !== null">
+          @if (slot !== null)
+          {
+            <span class="icon"><app-icon [name]="itemIcon(slot)" /></span>
+            @if (slot.type === 'weapon')
+            {
+              <span class="bonus">+{{ slot.bonus }}</span>
+            }
+          }
+        </div>
+      }
+    </div>
+  }
+
+  <div class="divider"></div>
+
+  <div class="slot treasure-slot" [title]="'game.hud.treasure' | transloco">
+    <span class="icon"><app-icon name="coin" /></span>
+    <span class="count">{{ treasure() }}</span>
+  </div>
+</div>

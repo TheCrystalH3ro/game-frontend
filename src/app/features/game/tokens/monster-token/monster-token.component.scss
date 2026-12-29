@@ -1,0 +1,12 @@
+@use '../../../../../styles/token.scss' as tokens;
+
+.monster {
+  @include tokens.centered-token;
+  font-size: 36px;
+}
+
+.badge {
+  @include tokens.token-badge;
+  background: #8a1f1f;
+  color: #e8ddc9;
+}

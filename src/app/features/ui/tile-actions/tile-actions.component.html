@@ -1,0 +1,21 @@
+@if (lootChoice(); as choice)
+{
+  <app-loot-choice [item]="choice.item" [groupItems]="choice.groupItems" leaveKey="game.loot.leave"
+  (keep)="onLootKeep($event)" (leave)="onLootLeave()" />
+} @else if (pickupDialog(); as dialog)
+{
+  <app-loot-choice [item]="dialog.item" [groupItems]="dialog.groupItems" leaveKey="game.loot.cancel"
+  (keep)="onPickupKeep($event)" (leave)="closePickupDialog()" />
+} @else if (pickupItem() || canOpenChest())
+{
+  <div class="tile-actions">
+    @if (pickupItem(); as item)
+    {
+      <button type="button" (click)="onPickup()"><app-icon [name]="itemIcon(item)" /> {{ 'game.tile.pickup' | transloco }} <app-item-label [item]="item" /></button>
+    }
+    @if (canOpenChest())
+    {
+      <button type="button" (click)="onOpenChest()"><app-icon name="chest" /> {{ 'game.tile.openChest' | transloco }}</button>
+    }
+  </div>
+}

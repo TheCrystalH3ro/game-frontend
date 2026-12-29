@@ -1,0 +1,66 @@
+:host {
+  position: absolute;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+}
+
+.hud { position: relative; height: 100%; }
+
+.hud-players {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hud-turn {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.hud-inventory {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  pointer-events: auto;
+}
+
+.player-slot { position: relative; }
+
+.inventory-popover {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 14px);
+  pointer-events: auto;
+  animation: pop 0.12s ease-out;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 26px;
+    left: -4px;
+    width: 10px;
+    height: 10px;
+    background: rgba(36, 31, 26, 0.92);
+    border-bottom: 1px solid #4a3f30;
+    border-left: 1px solid #4a3f30;
+    transform: rotate(45deg);
+  }
+}
+
+.hud-log {
+  position: absolute;
+  right: 16px;
+  bottom: 72px;
+}
+
+@keyframes pop {
+  from { opacity: 0; transform: translateX(-6px); }
+  to   { opacity: 1; transform: none; }
+}

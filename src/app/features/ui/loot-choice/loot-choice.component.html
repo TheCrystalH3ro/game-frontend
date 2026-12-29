@@ -1,0 +1,24 @@
+<div class="loot-choice" role="dialog" [attr.aria-label]="'game.loot.dialog' | transloco">
+  <div class="new-item">
+    <span class="caption">{{ 'game.loot.newItem' | transloco }}</span>
+    <div class="item-card">
+      <span class="icon"><app-icon [name]="itemIcon(item())" /></span>
+      <span class="label"><app-item-label [item]="item()" /></span>
+    </div>
+  </div>
+
+  <p class="hint">{{ 'game.loot.full' | transloco }}</p>
+
+  <div class="candidates">
+    @for (it of groupItems(); track $index)
+    {
+      <button type="button" class="item-card candidate" (click)="keep.emit($index)">
+        <span class="icon"><app-icon [name]="itemIcon(it)" /></span>
+        <span class="label"><app-item-label [item]="it" /></span>
+        <span class="action">{{ 'game.loot.discard' | transloco }}</span>
+      </button>
+    }
+  </div>
+
+  <button type="button" class="leave" (click)="leave.emit()">{{ leaveKey() | transloco }}</button>
+</div>

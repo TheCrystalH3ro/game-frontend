@@ -1,0 +1,98 @@
+$faces: (
+  1: (5),
+  2: (1, 9),
+  3: (1, 5, 9),
+  4: (1, 3, 7, 9),
+  5: (1, 3, 5, 7, 9),
+  6: (1, 3, 4, 6, 7, 9),
+);
+
+:host {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 90;
+}
+
+.dice-overlay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 24px 32px;
+  border-radius: 12px;
+  background: rgba(13, 13, 13, 0.75);
+}
+
+.dice-row {
+  display: flex;
+  gap: 20px;
+}
+
+.die {
+  display: grid;
+  grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+  width: 72px;
+  height: 72px;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: 12px;
+  background: #e8ddc9;
+  border: 2px solid #4a3f30;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+
+  &:not(.rolling) { animation: land 0.3s ease-out; }
+  &.rolling { animation: tumble 0.45s linear infinite; }
+  &.rolling + .die { animation-direction: reverse; }
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+
+  &::after {
+    content: '';
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #1a1510;
+  }
+}
+
+@each $face, $cells in $faces {
+  .die[data-face='#{$face}'] {
+    @each $c in $cells {
+      .cell:nth-child(#{$c}) { opacity: 1; }
+    }
+  }
+}
+
+.result {
+  font-family: 'Georgia', serif;
+  font-size: 22px;
+  font-weight: bold;
+
+  &.victory { color: #7ac47a; }
+  &.draw { color: #d9a441; }
+  &.defeat { color: #e05555; }
+}
+
+@keyframes tumble {
+  0%   { transform: rotate(0) scale(1); }
+  50%  { transform: rotate(180deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1); }
+}
+
+@keyframes land {
+  from { transform: scale(1.25); }
+  to   { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .die { animation: none !important; }
+}

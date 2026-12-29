@@ -1,0 +1,21 @@
+@if (phase() !== 'idle')
+{
+  <div class="dice-overlay">
+    <div class="dice-row">
+      @for (i of [0, 1]; track i)
+      {
+        <div class="die" [class.rolling]="phase() === 'rolling'" [attr.data-face]="rolls()?.[i]">
+          @for(c of cells; track c)
+          {
+            <span class="cell"></span>
+          }
+        </div>
+      }
+    </div>
+
+    @if (result(); as combatResult)
+    {
+      <div class="result {{ combatResult }}">{{ `game.combat.${combatResult}` | transloco }}</div>
+    }
+  </div>
+}

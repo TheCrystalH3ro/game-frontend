@@ -1,0 +1,23 @@
+<button type="button" class="card" [class.active]="isActive()" [class.open]="isOpen()" [style.--player-color]="color()" [attr.aria-expanded]="isOpen()" (click)="toggle.emit()">
+  <app-hero-avatar [size]="40" />
+
+  <span class="info">
+    <span class="name">
+      @if (isLeader()) { <app-icon class="crown" name="crown" [title]="'game.hud.leader' | transloco" /> }
+      {{ name() }}
+      @if (isLocal()) { <span class="you">{{ 'game.hud.you' | transloco }}</span> }
+    </span>
+
+    <span class="stats">
+      <span class="hearts" [attr.aria-label]="'game.hud.health' | transloco: { health: health() }">
+        @for (i of heartSlots(); track i)
+        {
+          <app-icon class="heart" name="heart" [class.empty]="i >= health()" />
+        }
+      </span>
+      <span class="treasure" [title]="'game.hud.treasure' | transloco"><app-icon name="coin" /> {{ treasure() }}</span>
+    </span>
+  </span>
+  @if (isActive()) { <app-icon class="turn-marker" name="play" [title]="'game.hud.onTurn' | transloco" /> }
+</button>
+

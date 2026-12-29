@@ -1,0 +1,109 @@
+{
+  "lang": { "label": "Language", "sk": "Slovenčina", "en": "English", "zh": "中文" },
+  "auth": {
+    "fields": { "username": "Username", "password": "Password" },
+    "validation": { "username": "Enter a valid username", "password": "Enter a valid password" },
+    "login": {
+      "title": "Log in",
+      "submit": "Log in",
+      "switchText": "Don't have an account?",
+      "switchLink": "Sign up"
+    },
+    "register": {
+      "title": "Sign up",
+      "submit": "Create account",
+      "switchText": "Already have an account?",
+      "switchLink": "Log in",
+      "success": "Registration successful"
+    }
+  },
+  "error": {
+    "invalid_credentials": "Wrong username or password",
+    "username_taken": "This username is already taken",
+    "validation_failed": "Check the entered data",
+    "network_error": "The server is unreachable",
+    "token_expired": "Your session has expired",
+    "unauthorized": "You are not authorized",
+    "forbidden": "This action is not allowed",
+    "not_in_session": "You are not part of this game",
+    "bad_request": "Invalid request",
+    "not_found": "Not found",
+    "method_not_allowed": "Invalid request",
+    "internal_error": "Server error",
+    "unknown_error": "Something went wrong"
+  },
+  "home": {
+    "intro": "You are logged in. The game itself is still on its way.",
+    "enterGame": { "placeholder": "Game ID", "submit": "Enter game" },
+    "logout": "Log out"
+  },
+  "notFound": { "message": "This path does not exist in the dungeon.", "back": "Back home" },
+  "game": {
+    "connection": {
+      "connecting": "Connecting to the game…",
+      "failed": "Connection to the game failed.",
+      "retry": "Try again",
+      "reconnecting": "Reconnecting to the game…"
+    },
+    "grid": { "recenter": "Center on my hero" },
+    "attack": { "strength": "Strength {{strength}}", "button": "Attack" },
+    "monster": { "generic": "Monster", "skeleton": "Skeleton", "rat": "Rat", "spider": "Spider", "dragon": "Dragon" },
+    "combat": {
+      "victory": "Victory!",
+      "draw": "Draw, you retreat",
+      "defeat": "Defeat, you lose a life"
+    },
+    "hud": {
+      "you": "(you)",
+      "leader": "Leads in treasure",
+      "treasure": "Treasure",
+      "onTurn": "On turn",
+      "health": "Health: {{health}}",
+      "turn": "Turn {{number}}",
+      "fight": "Fight",
+      "moves": "Moves: {{count}}",
+      "movesAria": "Moves remaining: {{count}}",
+      "inventory": "Inventory"
+    },
+    "announce": { "yourTurn": "It's your turn!", "playerTurn": "It's {{name}}'s turn" },
+    "loot": {
+      "dialog": "Loot choice",
+      "newItem": "New item",
+      "full": "Your inventory is full. Choose what to discard, or leave the new item on the ground.",
+      "discard": "Discard",
+      "leave": "Leave it",
+      "cancel": "Cancel"
+    },
+    "tile": { "pickup": "Pick up:", "openChest": "Open chest" },
+    "item": {
+      "weapon": "Weapon +{{bonus}}",
+      "scroll-damage": "Damage scroll",
+      "scroll-health": "Health scroll",
+      "key": "Key",
+      "treasure": "Treasure {{value}}"
+    },
+    "log": {
+      "newRoom": "{{who}} discovers a new room",
+      "victory": "{{who}} — defeated the monster",
+      "draw": "{{who}} — the fight ended in a draw",
+      "defeat": "{{who}} — lost the fight (−1 life)",
+      "loot": "{{who}} — loot:",
+      "turn": "Turn {{number}}: {{who}}"
+    },
+    "rejection": {
+      "not_your_turn": "It's not your turn",
+      "awaiting_attack": "You must attack first",
+      "not_awaiting_attack": "There is nothing to attack right now",
+      "awaiting_loot_choice": "Decide about the loot first",
+      "not_awaiting_loot_choice": "There is no loot to decide on",
+      "game_finished": "The game is over",
+      "movement_blocked": "You can't go that way",
+      "inventory_full": "Inventory full, choose what to discard",
+      "invalid_discard": "That item can't be discarded",
+      "nothing_to_pick_up": "Nothing to pick up here",
+      "no_chest": "There is no chest here",
+      "no_key": "You need a key to open the chest",
+      "timeout": "The server didn't respond, try again"
+    }
+  }
+}

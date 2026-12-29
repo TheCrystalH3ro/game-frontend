@@ -1,0 +1,40 @@
+<div class="hud">
+  <div class="hud-players">
+    @for (p of players(); track p.userId)
+    {
+      <div class="player-slot">
+        <app-player-card
+          [name]="p.username"
+          [health]="p.health"
+          [maxHealth]="p.maxHealth"
+          [color]="colorOf(p.userId)"
+          [isActive]="p.userId === activeUserId()"
+          [isLocal]="p.userId === localUserId()"
+          [isLeader]="leaderIds().has(p.userId)"
+          [isOpen]="p.userId === openUserId()"
+          [treasure]="p.treasure"
+          (toggle)="toggleInventory(p.userId)"
+        />
+
+        @if (p.userId === openUserId())
+        {
+          <div class="inventory-popover">
+            <app-inventory-bar [inventory]="p.inventory" [capacity]="inventoryCapacity()" [treasure]="p.treasure" />
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <app-turn-info
+    class="hud-turn"
+    [activeName]="activeName() ?? ''"
+    [isMine]="isMine()"
+    [turnNumber]="turnNumber()"
+    [movesRemaining]="movesRemaining()"
+    [awaitingAttack]="awaitingAttack()"
+  />
+
+  <app-inventory-bar class="hud-inventory" [inventory]="localInventory()" [capacity]="inventoryCapacity()" [treasure]="localTreasure()" />
+  <app-event-log class="hud-log" />
+</div>

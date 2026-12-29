@@ -1,0 +1,50 @@
+.home-shell {
+  max-width: 400px;
+  margin: 100px auto;
+  padding: 32px;
+  text-align: center;
+  background: #241f1a;
+  border: 1px solid #4a3f30;
+  border-radius: 12px;
+  color: #e8ddc9;
+  font-family: 'Georgia', serif;
+
+  h1 {
+    color: #d9a441;
+    margin: 0 0 12px;
+  }
+
+  p {
+    color: #a89a80;
+    margin: 0 0 24px;
+  }
+}
+
+.home-shell button,
+.home-shell + .controls button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  background: #d9a441;
+  color: #1a1510;
+  font-weight: bold;
+  cursor: pointer;
+
+  &:hover {
+    background: #e8b455;
+  }
+}
+
+.home-shell input {
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid #4a3f30;
+  background: #171310;
+  color: #e8ddc9;
+  font-size: 14px;
+
+  &:focus {
+    outline: none;
+    border-color: #d9a441;
+  }
+}

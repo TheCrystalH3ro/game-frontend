@@ -1,0 +1,13 @@
+@if(visible())
+{
+  <div class="attack-panel">
+    <div class="monster-info">
+      <app-monster-sprite class="sprite" [kind]="kind()" />
+      <div class="monster-text">
+        <span class="monster-name">{{ 'game.monster.' + kind() | transloco }}</span>
+        <span class="monster-strength">{{ 'game.attack.strength' | transloco: { strength: monsterStrength() } }}</span>
+      </div>
+    </div>
+    <button type="button" (click)="attack.emit()"><app-icon name="swords" /> {{ 'game.attack.button' | transloco }}</button>
+  </div>
+}

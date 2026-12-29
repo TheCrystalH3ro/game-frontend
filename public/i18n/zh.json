@@ -1,0 +1,109 @@
+{
+  "lang": { "label": "语言", "sk": "Slovenčina", "en": "English", "zh": "中文" },
+  "auth": {
+    "fields": { "username": "用户名", "password": "密码" },
+    "validation": { "username": "请输入有效的用户名", "password": "请输入有效的密码" },
+    "login": {
+      "title": "登录",
+      "submit": "登录",
+      "switchText": "还没有账号？",
+      "switchLink": "立即注册"
+    },
+    "register": {
+      "title": "注册",
+      "submit": "创建账号",
+      "switchText": "已有账号？",
+      "switchLink": "去登录",
+      "success": "注册成功"
+    }
+  },
+  "error": {
+    "invalid_credentials": "用户名或密码错误",
+    "username_taken": "该用户名已被占用",
+    "validation_failed": "请检查填写的信息",
+    "network_error": "无法连接服务器",
+    "token_expired": "登录已过期",
+    "unauthorized": "没有权限",
+    "forbidden": "不允许此操作",
+    "not_in_session": "你不在这场游戏中",
+    "bad_request": "请求无效",
+    "not_found": "未找到",
+    "method_not_allowed": "请求无效",
+    "internal_error": "服务器错误",
+    "unknown_error": "出了点问题"
+  },
+  "home": {
+    "intro": "你已登录。游戏内容即将推出。",
+    "enterGame": { "placeholder": "游戏编号", "submit": "进入游戏" },
+    "logout": "退出登录"
+  },
+  "notFound": { "message": "地下城里没有这条路。", "back": "返回首页" },
+  "game": {
+    "connection": {
+      "connecting": "正在连接游戏…",
+      "failed": "连接游戏失败。",
+      "retry": "重试",
+      "reconnecting": "正在重新连接游戏…"
+    },
+    "grid": { "recenter": "定位到我的英雄" },
+    "attack": { "strength": "力量 {{strength}}", "button": "攻击" },
+    "monster": { "generic": "怪物", "skeleton": "骷髅", "rat": "老鼠", "spider": "蜘蛛", "dragon": "巨龙" },
+    "combat": {
+      "victory": "胜利！",
+      "draw": "平局，你撤退了",
+      "defeat": "战败，你失去了一点生命"
+    },
+    "hud": {
+      "you": "（你）",
+      "leader": "宝藏领先",
+      "treasure": "宝藏",
+      "onTurn": "当前回合",
+      "health": "生命：{{health}}",
+      "turn": "第 {{number}} 回合",
+      "fight": "战斗",
+      "moves": "步数：{{count}}",
+      "movesAria": "剩余步数：{{count}}",
+      "inventory": "物品栏"
+    },
+    "announce": { "yourTurn": "轮到你了！", "playerTurn": "轮到 {{name}} 了" },
+    "loot": {
+      "dialog": "战利品选择",
+      "newItem": "新物品",
+      "full": "物品栏已满。请选择要丢弃的物品，或把新物品留在地上。",
+      "discard": "丢弃",
+      "leave": "留在地上",
+      "cancel": "取消"
+    },
+    "tile": { "pickup": "拾取：", "openChest": "打开宝箱" },
+    "item": {
+      "weapon": "武器 +{{bonus}}",
+      "scroll-damage": "伤害卷轴",
+      "scroll-health": "生命卷轴",
+      "key": "钥匙",
+      "treasure": "宝藏 {{value}}"
+    },
+    "log": {
+      "newRoom": "{{who}} 发现了一个新房间",
+      "victory": "{{who}} — 击败了怪物",
+      "draw": "{{who}} — 战斗以平局结束",
+      "defeat": "{{who}} — 战斗失败（生命 −1）",
+      "loot": "{{who}} — 战利品：",
+      "turn": "第 {{number}} 回合：{{who}}"
+    },
+    "rejection": {
+      "not_your_turn": "还没轮到你",
+      "awaiting_attack": "你必须先攻击",
+      "not_awaiting_attack": "现在没有可攻击的目标",
+      "awaiting_loot_choice": "请先处理战利品",
+      "not_awaiting_loot_choice": "现在没有需要处理的战利品",
+      "game_finished": "游戏已结束",
+      "movement_blocked": "此路不通",
+      "inventory_full": "物品栏已满，请选择要丢弃的物品",
+      "invalid_discard": "无法丢弃该物品",
+      "nothing_to_pick_up": "这里没有可拾取的东西",
+      "no_chest": "这里没有宝箱",
+      "no_key": "需要钥匙才能打开宝箱",
+      "timeout": "服务器没有响应，请重试"
+    }
+  }
+}
